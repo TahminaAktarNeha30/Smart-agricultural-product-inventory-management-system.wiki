@@ -1,1 +1,13 @@
-s
+<html>
+<body>
+<!--StartFragment--><h1><span>UNIT TESTING: TEST COVERAGE AND QUALITY</span></h1><h2><span>Representative Unit Test Cases:</span></h2><p><span>The project consists of unit tests for various functionalities of the Smart Agricultural Product Inventory Management System. The test cases are categorized into four types to demonstrate the quality of the testing.</span></p><h3><span>1. Normal Cases:</span></h3><p><span>These test cases check if the system works its expected functionality with correct inputs.</span></p>
+Test Case | What it verifies
+-- | --
+Stock Receiving | confirms the successful creation of a new stock batch using the specified quantity.
+Stock Usage | confirms that after stock usage, the remaining stock balance appropriately drops.
+Item Management | confirms that the catalog can be updated with accurate item information.
+Order Placement | confirms that placing a legitimate order is possible.
+
+<div><hr></div><h2><span>Test Execution Results:</span></h2><p><span>Jest is used to run the unit tests and measure code coverage for the project.</span></p><h3><span>Initial Test Execution:</span></h3><p><span>Whilst running the tests 5 test cases did fail from a total of 111. Mainly these were to do with stock losses and despatch. 106 test cases were successful.</span></p><div><hr></div><h3><span>Final Test Execution:</span></h3><p><span>The tests were rerun after the relevant source code and test conditions were reviewed. All test cases passed successfully this time.</span></p><p><span>The test execution results are as follows:</span></p><ul><li><p><strong><span>Test Suites:</span></strong><span> 8 total, 8 passed</span></p></li><li><p><strong><span>Tests:</span></strong><span> 111 passed, 111 total</span></p></li><li><p><strong><span>Tests Failed:</span></strong><span> 0</span></p></li><li><p><strong><span>Execution time :</span></strong><span> 5.661 seconds</span></p></li></ul><div><hr></div><h2><span>Test Coverage Analysis:</span></h2><p><span>The Jest coverage report reports on the percentage of the source code executed during the unit tests .</span></p><p><span>The test results show that there was 70.89% statement and 73.50% line coverage. There was 81.07% statement coverage and 83.82% line coverage for the service layer. Configuration and authentication middleware had 100% coverage. However, the controller layer has relatively low coverage, indicating that additional tests are needed to improve its coverage.</span></p><!--EndFragment-->
+</body>
+</html>
