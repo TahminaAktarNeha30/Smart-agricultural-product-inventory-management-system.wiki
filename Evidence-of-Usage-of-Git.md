@@ -1,4 +1,4 @@
-# Evidence of Usage of Git
+# EVIDENCE OF USAGE OF GIT
 
 **Project Name:** Smart Agricultural Product Inventory Management System
 
