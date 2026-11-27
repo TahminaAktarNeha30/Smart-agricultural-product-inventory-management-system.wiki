@@ -9,7 +9,6 @@ The Smart Agricultural Product Inventory Management System has a user interface 
 
 For demo purposes,we have shown some   particular screen which also has some options for demonstration accounts built right in. So users  have choices for a Farm Manager, a Warehouse Officer, and also a Distributor. Clicking on any of these just automatically fills in the login details and easily can login . So  making it simpler for a quick look around the system without having to type.
 
-![Screenshot 1](github_wiki_ui_assets/page-02-image-1.png)
 
 When someone goes to log in, the system takes their username and password and authenticates them securely, which is very important. Once log in is successful, the user is  allowed to have the  appropriate dashboard. And what dashboard they see, depends on what role they have been assigned in the system. Here the user is  allowed to have the  appropriate dashboard. And what dashboard they see, depends on what role they have been assigned in the system.
 
