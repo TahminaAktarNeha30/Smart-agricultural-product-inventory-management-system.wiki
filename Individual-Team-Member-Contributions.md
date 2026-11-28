@@ -1,5 +1,3 @@
-# 12. Individual Team Member Contributions
-
 ## 1. Workload Distribution Overview
 
 To ensure equal responsibility, the project's **8 core features** were divided equally among all four team members—assigning **2 features per member** across the entire software development lifecycle (requirements gathering, system design, frontend UI, backend coding, automated unit testing, and documentation).
