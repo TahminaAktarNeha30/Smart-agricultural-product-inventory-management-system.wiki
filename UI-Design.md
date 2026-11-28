@@ -25,11 +25,14 @@ Dashboard is the default home screen that immediately opens after logging in. He
 
 ### Screen 3: Item Catalog Management Screen
 
-*Figure 7.3: Item Catalog Management Dashboard*
+https://drive.google.com/file/d/1Mos2EVSWUFomZ2l90XiVbi12RBj-7ZGQ/view?usp=sharing
 
-![Screenshot 3](github_wiki_ui_assets/page-05-image-1.png)
+*Figure 7.3 (a): Item Catalog Management Dashboard*
 
-*Figure 7.3: Item Catalog Management Dashboard*
+
+https://drive.google.com/file/d/1lF7eu1wfjJXH8UDwnbAjU4rO3eXdd4FJ/view?usp=sharing
+
+Figure 7.3(b): Add New Item Form
 
 In that  screen, we can  see  that the Farm Manager can oversee all agricultural products and supplies in one place. Then the main table lays out key show  details for every entry, including all the item code, category, product type, available stock, unit of measurement, minimum stock level, and stock rotation method (FIFO or FEFO). Then to keep  all these things organized, the system separates daily farming supplies—like fertilizers and animal feed—from finished products ready for sale, such as tomatoes and milk. Because the supplies aren't sold directly, the system won't ask
 
