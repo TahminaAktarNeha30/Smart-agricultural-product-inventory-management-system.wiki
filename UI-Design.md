@@ -43,7 +43,7 @@ for a selling price when adding or editing them;  so that field only appears for
 
 https://drive.google.com/file/d/1rCSzFQJctgCfFgXc-0TissjXlxxPpmzI/view?usp=sharing
 
-*Figure 7.4: Storage Facilities and Registered Suppliers Directory*
+*Figure 7.4 (a): Storage Facilities and Registered Suppliers Directory*
 
 This screen is for warehouse and supplier information in one place. It is divided into 2 parts.Among them the left section displays registered warehouses with their locations and storage
 
@@ -120,7 +120,6 @@ https://drive.google.com/file/d/1CocH1mJhUhe6C2S6EW6bMaBzRMvHC91j/view?usp=shari
 
 This screen is designed for the distributors who want to purchase agricultural products from the farm. Distributors can view available finished products, such as crops and dairy items, with not only their prices but also available quantities . Only products available for sale are displayed here. Here internal farming supplies, such as fertilizers and animal feed, are not shown.
 
-![Screenshot 12](github_wiki_ui_assets/page-16-image-1.png)
 
 Also distributors can select the products they need, enter the required quantities, and add them to the shopping cart. The cart automatically calculates the total price as products are added. Also the system also checks stock availability and prevents distributors from placing orders for quantities greater than the available stock.
 
@@ -132,6 +131,5 @@ https://drive.google.com/file/d/11XuNMuO_9MCFwG2rB4wjyajeWTUuv5sO/view?usp=shari
 
 This is the screen that allows distributors to monitor the real-time fulfillment status of their orders. For privacy and data protection, the screen provides a secure search box requiring
 
-![Screenshot 13](github_wiki_ui_assets/page-17-image-1.png)
 
 both the unique Order Number and the matching Contact Phone Number entered during checkout. Also when submitted, the system displays a visual Order Progress Stepper showing the live order lifecycle: Placed, Approved, and Dispatched. Then if an order is rejected by warehouse staff, a prominent notice displays the specific rejection reason. Again below the status stepper, an itemized invoice table details the products, quantities, unit prices, and grand total. So in accordance with system requirements, if an order is still in the "Placed" or "Approved" stage, the screen provides a "Cancel Order" button allowing distributors to cancel their order prior to warehouse dispatch.
