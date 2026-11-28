@@ -1,13 +1,158 @@
-<html>
-<body>
-<!--StartFragment--><h1><span>12. Individual Team Member Contributions</span></h1><h2><span>12.1 Workload Distribution Overview</span></h2><p><span>To ensure equal responsibility we decided to divide the projects 8 features equally each with 2 features from requirements gathering and system design to frontend UI, backend coding, automated unit testing and documentation.</span></p>
-Team Member | Student ID | Assigned Features & User Stories | Git Branch | Primary Contributions
--- | -- | -- | -- | --
-Tahmina Aktar Neha | 2220592 | F1: Item Catalog (US-01A, 01B, 01C)F2: Warehouses & Suppliers (02A, 02B, 02C) | feature/member1-catalog | Requirements Analysis, Catalog & Entity Modeling, DAL Repositories, Git Repository Setup
-Maksuratun Rashmi | 2220871 | F3: Stock ReceivingF4: Stock Overview & Batch View (US-03, US-04 + Shared Auth) | feature/member2-stock-auth | User Authentication & RBAC, Batch Lifecycle State Modeling, Sprint Retrospectives
-Maimuna Akter Tripty | 2221582 | F5: Usage & Wastage Logging (US-05A, US-05B)F6: FIFO/FEFO Suggestion Engine (US-06) | feature/member3-usage-fifo | Algorithmic Optimization, UI Heuristics & Modals, Coding Standards (ESLint), Boundary Testing
-Mehnaj Akter | 2222624 | F7: Distributor Orders & Dispatch (US-07A to 07F)F8: Low Stock & Expiry Alerts (US-08A, 08B) | feature/member4-orders-alerts | Multi-role Order Workflows, Alert Engine, TDD Test Metrics & CI/CD Pipeline Automation
+# 12. Individual Team Member Contributions
 
-<h2><span>12.2 Detailed Member Contributions</span></h2><h3><span>Member 1: Tahmina Aktar Neha (ID: 2220592)</span></h3><p><strong><span>Assigned Role:</span></strong><span> Database &amp; Entity Architect / Catalog Module Lead</span><br><strong><span>Assigned Features:</span></strong><span> Feature 1 (Item Catalog Management) &amp; Feature 2 (Warehouse and Supplier Management)</span><br><strong><span>Assigned Git Branch:</span></strong><span> </span><code><span>feature/member1-catalog</span></code></p><p><strong><span>1. Requirements Analysis &amp; SRS/SDS Preparation</span></strong></p><p><span>During the phase of requirement analysis &amp; SRS/SDS preparation, the requirements of the system were studied to classify the farm products into two main categories which are</span></p><ul><li><p><span>Fruits and vegetables and other perishable fresh produce</span></p></li><li><p><span>Supplies for a long season such as seeds, fertilizers, tools</span></p></li></ul><p><span>Written clear rules and testing goals for adding, updating and sorting these items (US-01A, 01B, 01C). Tracking warehouse space, temperature controls and supplier lists (US-02A, 02B, 02C). Finally basic data rules were established to ensure that item names are never repeated and stock numbers are always above zero keeping the information in the system clean and accurate.</span></p><p><strong><span>2. System Design &amp; Architectural Modeling</span></strong></p><ul><li><p><span>Created State Transition Diagrams for the Item and Supplier lifecycles (Active, Inactive, Archived).</span></p></li><li><p><span>Modeled the Data Flow Diagrams (DFD Level-0 and Level-1) to show the movement of catalog data between Farm Managers, API routes, and database storage.</span></p></li></ul><p><strong><span>3. UI Design &amp; Frontend Implementation</span></strong></p><p><span>Frontend Development &amp; UI/UX Implementation In this phase, the Item Catalog Management Screen (#item-catalog-sec) and Warehouse &amp; Supplier Directory Screen (#warehouse-supplier-sec) were created and developed. We also added real-time search and category filtering to public/js/catalog.js to help users instantly sort items by perishable type and climate control. Usability standards were also applied, using Nielsen's Heuristics, particularly Error Prevention through field-level format validation (Heuristic #5) and Help and Documentation through helpful field tooltips (Heuristic #10).</span></p><p><strong><span>4. Backend Implementation (Coding)</span></strong></p><ul><li><p><span>Implemented the HTTP Controllers: </span><code><span>itemController.js</span></code><span>, </span><code><span>warehouseController.js</span></code><span> and </span><code><span>supplierController.js</span></code><span>.</span></p></li><li><p><span>Developed business logic services: </span><code><span>itemService.js</span></code><span>, </span><code><span>warehouseService.js</span></code><span> and </span><code><span>supplierService.js</span></code><span> implementing duplicate prevention and input sanitization.</span></p></li><li><p><span>Implemented the Data Access Layer (DAL) repositories: </span><code><span>itemRepository.js</span></code><span>, </span><code><span>warehouseRepository.js</span></code><span> and </span><code><span>supplierRepository.js</span></code><span>.</span></p></li></ul><p><strong><span>5. Testing &amp; Quality Assurance</span></strong></p><p><span>Wrote automated unit tests in </span><code><span>tests/unit/catalogService.test.js</span></code><span> to test: valid entity creation, boundary values (zero/negative numbers), duplicate SKU checks, and category queries.</span></p><p><span>Guarantee that all catalog test suites passed at a 100% rate under Jest.</span></p><p><strong><span>6. Documentation &amp; Git Process</span></strong></p><ul><li><p><span>Setup team GitHub repo, branch protection rules and wrote the main setup guide in </span><code><span>README.md</span></code><span>.</span></p></li><li><p><span>Core architecture section documented in </span><code><span>resources/Architecture_Section.md</span></code><span>.</span></p></li></ul><h3><span>Member 2: Maksuratun Rashmi (ID: 2220871)</span></h3><p><strong><span>Assigned Role:</span></strong><span> Security &amp; Inventory Inflow Lead</span><br><strong><span>Assigned Features:</span></strong><span> Feature 3 (Stock Receiving), Feature 4 (Stock Overview &amp; Batch View), and Shared Authentication</span><br><strong><span>Assigned Git Branch:</span></strong><span> </span><code><span>feature/member2-stock-auth</span></code></p><p><strong><span>1. Requirements Analysis &amp; SRS/SDS Preparation</span></strong></p><ul><li><p><span>Defined user stories and acceptance criteria for US-03 (Physical Stock Receiving with Automated Batch Code Generation) and US-04 (Multi-Warehouse Stock Overview and Expiry Timeline).</span></p></li><li><p><span>Developed Role Based Access Control (RBAC) security requirements, defining access permissions for Farm Managers, Warehouse Officers and Distributors.</span></p></li><li><p><span>Set up batch tracking rules, including chronological date validation (manufacturing date must precede receipt and expiry dates) and receipt token idempotency.</span></p></li></ul><p><strong><span>2. System Design &amp; Architectural Modeling</span></strong></p><ul><li><p><span>Constructed the Batch Lifecycle State Diagram to track the batches as follows: Received -&gt; Active Storage -&gt; Near Expiry -&gt; Expired / Depleted.</span></p></li><li><p><span>Created Sequence Diagram for User Authentication and Session Token generation.</span></p></li><li><p><span>Modeled DFD processes that demonstrate physical receipt inflows, supplier transaction logs and warehouse balance updates.</span></p></li></ul><p><strong><span>3. UI Design &amp; Frontend Implementation</span></strong></p><ul><li><p><span>Developed a single Login &amp; Role-Switching Screen with clickable demo credentials for quick evaluation.</span></p></li><li><p><span>Implemented Stock Receiving Form Screen (#receive-stock-sec) and Stock Overview Screen (#stock-view-sec) in </span><code><span>public/js/inventory.js</span></code><span>.</span></p></li><li><p><span>Added batch status badges - Fresh (Green), Near Expiry (Yellow) and Expired (Red) against Bangladesh Standard Time.</span></p></li></ul><p><strong><span>4. Backend Implementation (Coding)</span></strong></p><ul><li><p><span>Implemented shared authentication system : </span><code><span>authController.js</span></code><span>, </span><code><span>authService.js</span></code><span>, </span><code><span>userRepository.js</span></code><span> and role-guard middleware </span><code><span>middleware/auth.js</span></code><span>.</span></p></li><li><p><span>Implemented stock receiving and overview endpoints in </span><code><span>src/controllers/stockController.js</span></code><span>.</span></p></li><li><p><span>Implemented core domain methods in </span><code><span>src/services/stockService.js</span></code><span> (</span><code><span>receiveStock</span></code><span> and </span><code><span>getStockOverview</span></code><span>), using atomic transaction execution in </span><code><span>src/dal/database.js</span></code><span> to ensure data integrity.</span></p></li><li><p><span>Developed </span><code><span>batchRepository.js</span></code><span> and </span><code><span>transactionRepository.js</span></code><span>.</span></p></li></ul><p><strong><span>5. Testing &amp; Quality Assurance</span></strong></p><ul><li><p><span>Added unit tests in </span><code><span>tests/unit/authService.test.js</span></code><span> and </span><code><span>tests/unit/stockService.test.js</span></code><span>.</span></p></li><li><p><span>Confirmed critical security and operational edge cases including unauthorized route access, invalid credentials, duplicate submission tokens, and negative quantities.</span></p></li></ul><p><strong><span>6. Documentation &amp; Git Process</span></strong></p><ul><li><p><span>Wrote Sprint 1 and Sprint 2 Planning documents (</span><code><span>resources/Sprint_1_Planning.md</span></code><span> and </span><code><span>resources/Sprint_2_Planning.md</span></code><span>).</span></p></li><li><p><span>Led the team retrospective meeting minutes and sprint task tracking.</span></p></li></ul><h3><span>Member 3: Maimuna Akter Tripty (ID: 2221582)</span></h3><p><strong><span>Assigned Role:</span></strong><span> Algorithms &amp; Quality Standards Lead</span><br><strong><span>Assigned Features:</span></strong><span> Feature 5 (Usage &amp; Wastage Logging) &amp; Feature 6 (Algorithmic FIFO/FEFO Suggestion Engine)</span><br><strong><span>Assigned Git Branch:</span></strong><span> </span><code><span>feature/member3-usage-fifo</span></code></p><p><strong><span>1. Requirements Analysis &amp; SRS/SDS Preparation</span></strong></p><p><span>User Story US-05A: Internal Farm Input Consumption User Story US-05B: Wastage and Spoilage Logging with Reason Tracking User Story US-06: Intelligent Batch Dispatch Recommendations Detailed Requirements</span></p><p><span>Created algorithmic rules for stock rotation:</span></p><ul><li><p><strong><span>FEFO (First-Expired, First-Out):</span></strong><span> For perishables (fruits, vegetables) it is better to consume the batches that expire first to reduce loss due to spoilage.</span></p></li><li><p><strong><span>FIFO (First In, First Out):</span></strong><span> Prioritizes batches by earliest receipt for non-perishables (seeds, fertilizers).</span></p></li></ul><p><span>Predefined safety limits: inventory balance can never be negative and expired batches should never be proposed for order dispatch.</span></p><p><strong><span>2. System Design &amp; Architectural Modeling</span></strong></p><ul><li><p><span>Designed the algorithm flow chart of Dynamic Batch Allocation Engine including the multi-batch allocations and shortfall calculation logic.</span></p></li><li><p><span>Developed DFD Level-1 processes for input consumption, wastage loss logging and dynamic dispatch suggestion calculations.</span></p></li><li><p><span>I developed sequence diagrams to show the flow from dispatch requests to suggestion service and inventory balance updates.</span></p></li></ul><p><strong><span>3. UI Design &amp; Frontend Implementation</span></strong></p><ul><li><p><span>Implemented modal interfaces for Record Usage and Record Spoilage/Wastage in </span><code><span>public/js/inventory.js</span></code><span> with live deduction of balance previews.</span></p></li><li><p><span>Designed the interactive Batch Recommendation Breakdown Table on Dispatch Screen (</span><code><span>public/js/dispatch.js</span></code><span>) showing clearly the suggested batch IDs, warehouse locations and recommended quantities to warehouse officers.</span></p></li><li><p><span>Performed and documented a full Nielsen's 10 Usability Heuristics evaluation across all 10 project screens (</span><code><span>docs/UI_Design_and_Heuristics_Section.md</span></code><span>).</span></p></li></ul><p><strong><span>4. Backend Implementation (Coding)</span></strong></p><ul><li><p><span>Created the rotation engine in </span><code><span>src/services/suggestionService.js</span></code><span>: </span><code><span>suggestBatchesForItem()</span></code><span> implemented with auto switch FEFO/FIFO, chronological sort and multi-batch qty accumulation.</span></p></li><li><p><code><span>src/services/stockService</span></code><span> added inventory reduction routinesjs: </span><code><span>recordUsage()</span></code><span> and </span><code><span>recordWastage()</span></code><span> check for available stock before atomic deduction.</span></p></li><li><p><span>Added full JSDoc header annotations across domain services to enable automated API documentation generation (</span><code><span>npm run docs</span></code><span>).</span></p></li></ul><p><strong><span>5. Testing &amp; Quality Assurance</span></strong></p><ul><li><p><span>Created unit tests in </span><code><span>tests/unit/suggestionService.test.js</span></code><span> and </span><code><span>tests/unit/stockService.test.js</span></code><span> (Feature 5 &amp; 6).</span></p></li><li><p><span>Complex algorithmic scenarios tested include exact single batch fulfillment, multi batch split allocations, handling of order shortfall when stock is insufficient, and complete exclusion of expired batches.</span></p></li></ul><p><strong><span>6. Documentation &amp; Git Process</span></strong></p><ul><li><p><span>Authored official Coding Standards and Guidelines document (</span><code><span>docs/Coding_Standards_and_Guidelines.md</span></code><span>) for the team, codifying ESLint 9 rules, naming conventions and code examples.</span></p></li><li><p><span>Zero ESLint errors across the team Enforced code style consistency.</span></p></li></ul><h3><span>Member 4: Mehnaj Akter (ID: 2222624)</span></h3><p><strong><span>Assigned Role:</span></strong><span> Workflows &amp; Automated Testing / CI/CD Lead</span><br><strong><span>Assigned Features:</span></strong><span> Feature 7 (Distributor Orders &amp; Dispatch) &amp; Feature 8 (Low Stock &amp; Expiry Alert System)</span><br><strong><span>Assigned Git Branch:</span></strong><span> </span><code><span>feature/member4-orders-alerts</span></code></p><p><strong><span>1. Requirements Analysis &amp; SRS/SDS Preparation</span></strong></p><ul><li><p><span>US-07A to US-07F (Distributor Order placement, Manager Approval/Rejection, Officer Dispatch, and Order Cancellation) detailed requirements and acceptance criteria.</span></p></li><li><p><span>Developed requirements for US-08A and US-08B (Automated Low Stock Threshold Alarms and Critical Expiry Window Warnings).</span></p></li><li><p><span>Defined state machine rules for valid transitioning of states (Pending -&gt; Approved -&gt; Dispatched). Strictly prohibit invalid state transitions (ex: dispatch of unapproved or rejected order).</span></p></li></ul><p><strong><span>2. System Design &amp; Architectural Modeling</span></strong></p><ul><li><p><span>Designed the full Order State Transition Diagram with role authorizations, state validations and end states.</span></p></li><li><p><span>Modeled Alert Generation Engine Architecture, mapping real-time inventory scans comparing batch remaining quantities to item minimum thresholds.</span></p></li><li><p><span>Designed the entire Use Case Diagram for Distributor ordering and Warehouse Officer work flows.</span></p></li></ul><p><strong><span>3. UI Design &amp; Frontend Implementation</span></strong></p><ul><li><p><span>Designed and implemented Distributor Order Portal Screen (</span><code><span>public/js/distributor.js</span></code><span>) that allows distributors to build item orders, see unit prices in real time, and track order histories.</span></p></li><li><p><span>Created Farm Manager Order Review Screen &amp; Warehouse Officer Order Dispatch Screen (</span><code><span>public/js/dispatch.js</span></code><span>).</span></p></li><li><p><span>Designed and built the dynamic Notification Badge and Alert Modal System (</span><code><span>public/js/alerts.js</span></code><span>) that shows live visual counters that update automatically as stock is consumed.</span></p></li></ul><p><strong><span>4. Backend Implementation (Coding)</span></strong></p><ul><li><p><span>Implemented the HTTP Controllers </span><code><span>src/controllers/orderController.js</span></code><span> </span><code><span>src/controllers/alertController.js</span></code><span>.</span></p></li><li><p><span>I wrote domain services: </span><code><span>src/services/orderService.js</span></code><span> (managing order lifecycle, role checks, atomic dispatch deductions) </span><code><span>src/services/alertService.js</span></code><span> (managing threshold evaluations, expiry proximity calculations).</span></p></li><li><p><span>Created </span><code><span>src/dal/orderRepository.js</span></code><span> for persistence of order.</span></p></li></ul><p><strong><span>5. Testing &amp; Quality Assurance</span></strong></p><ul><li><p><span>Unit tests are implemented in </span><code><span>tests/unit/orderService.test.js</span></code><span> and </span><code><span>tests/unit/alertService.test.js</span></code><span>.</span></p></li><li><p><span>Edge cases verified: non-manager attempts at approval, dispatch of orders with empty stock, double dispatch prevention and threshold boundary calculations.</span></p></li><li><p><span>All 111 unit tests passed with 100% success. Monitored full-suite test execution.</span></p></li></ul><p><strong><span>6. Documentation &amp; Git Process</span></strong></p><ul><li><p><span>Wrote the CI/CD Pipeline Report (</span><code><span>resources/CICD_Report.md</span></code><span>) and Test Driven Development (TDD) Report (</span><code><span>resources/TDD_Report.md</span></code><span>).</span></p></li><li><p><span>Set up GitHub Actions automation workflows (</span><code><span>.github/workflows/ci.yml</span></code><span>) to automatically test every pull request across Node.js versions 18 and 20.</span></p></li></ul><!--EndFragment-->
-</body>
-</html>
+## 1. Workload Distribution Overview
+
+To ensure equal responsibility, the project's **8 core features** were divided equally among all four team members—assigning **2 features per member** across the entire software development lifecycle (requirements gathering, system design, frontend UI, backend coding, automated unit testing, and documentation).
+
+| Team Member | Student ID | Assigned Features & User Stories | Git Branch | Primary Contributions |
+| :--- | :--- | :--- | :--- | :--- |
+| **Tahmina Aktar Neha** | `2220592` | **F1:** Item Catalog (`US-01A`–`01C`)<br>**F2:** Warehouses & Suppliers (`US-02A`–`02C`) | `feature/member1-catalog` | Requirements Analysis, Catalog & Entity Modeling, DAL Repositories, Git Repository Setup |
+| **Maksuratun Rashmi** | `2220871` | **F3:** Stock Receiving (`US-03`)<br>**F4:** Stock Overview & Batch View (`US-04` + Shared Auth) | `feature/member2-stock-auth` | User Authentication & RBAC, Batch Lifecycle State Modeling, Sprint Retrospectives |
+| **Maimuna Akter Tripty** | `2221582` | **F5:** Usage & Wastage Logging (`US-05A`, `05B`)<br>**F6:** FIFO/FEFO Suggestion Engine (`US-06`) | `feature/member3-usage-fifo` | Algorithmic Optimization, UI Heuristics & Modals, Coding Standards (ESLint), Boundary Testing |
+| **Mehnaj Akter** | `2222624` | **F7:** Distributor Orders & Dispatch (`US-07A`–`07F`)<br>**F8:** Low Stock & Expiry Alerts (`US-08A`, `08B`) | `feature/member4-orders-alerts` | Multi-role Order Workflows, Alert Engine, TDD Test Metrics & CI/CD Pipeline Automation |
+
+---
+
+## 2. Detailed Member Contributions
+
+### Member 1: Tahmina Aktar Neha (`2220592`)
+* **Assigned Role:** Database & Entity Architect / Catalog Module Lead
+* **Assigned Features:** Feature 1 (Item Catalog Management) & Feature 2 (Warehouse and Supplier Management)
+* **Assigned Git Branch:** `feature/member1-catalog`
+
+#### 1. Requirements Analysis & SRS/SDS Preparation
+* Classified farm products into two primary categories during system analysis:
+  * **Perishable Fresh Produce:** Fruits, vegetables, and short-shelf-life goods.
+  * **Long-Season Supplies:** Seeds, fertilizers, and agricultural tools.
+* Authored acceptance criteria and testing goals for adding, updating, and sorting items (`US-01A`, `US-01B`, `US-01C`), as well as tracking warehouse capacity, temperature controls, and supplier directories (`US-02A`, `US-02B`, `US-02C`).
+* Established core data integrity rules ensuring unique item names and positive stock quantities (`> 0`).
+
+#### 2. System Design & Architectural Modeling
+* Created **State Transition Diagrams** for Item and Supplier lifecycles (`Active`, `Inactive`, `Archived`).
+* Modeled **Data Flow Diagrams (DFD Level-0 and Level-1)** illustrating catalog data movement between Farm Managers, API routes, and database storage.
+
+#### 3. UI Design & Frontend Implementation
+* Built the **Item Catalog Management Screen** (`#item-catalog-sec`) and **Warehouse & Supplier Directory Screen** (`#warehouse-supplier-sec`).
+* Implemented real-time search and category filtering in `public/js/catalog.js` to sort items by perishability and climate control.
+* Applied **Nielsen's Usability Heuristics**, specifically *Error Prevention* via field-level format validation (Heuristic #5) and *Help and Documentation* via contextual field tooltips (Heuristic #10).
+
+#### 4. Backend Implementation (Coding)
+* **HTTP Controllers:** `itemController.js`, `warehouseController.js`, and `supplierController.js`.
+* **Business Logic Services:** `itemService.js`, `warehouseService.js`, and `supplierService.js` (duplicate prevention and input sanitization).
+* **Data Access Layer (DAL):** `itemRepository.js`, `warehouseRepository.js`, and `supplierRepository.js`.
+
+#### 5. Testing & Quality Assurance
+* Wrote automated unit tests in `tests/unit/catalogService.test.js` covering valid entity creation, boundary values (zero/negative numbers), duplicate SKU checks, and category queries.
+* Verified a **100% pass rate** across all catalog test suites under Jest.
+
+#### 6. Documentation & Git Process
+* Initialized the team GitHub repository, configured branch protection rules, and authored the primary setup guide in `README.md`.
+* Documented the core system architecture in `resources/Architecture_Section.md`.
+
+---
+
+### Member 2: Maksuratun Rashmi (`2220871`)
+* **Assigned Role:** Security & Inventory Inflow Lead
+* **Assigned Features:** Feature 3 (Stock Receiving), Feature 4 (Stock Overview & Batch View), and Shared Authentication
+* **Assigned Git Branch:** `feature/member2-stock-auth`
+
+#### 1. Requirements Analysis & SRS/SDS Preparation
+* Defined user stories and acceptance criteria for `US-03` (Physical Stock Receiving with Automated Batch Code Generation) and `US-04` (Multi-Warehouse Stock Overview and Expiry Timeline).
+* Specified **Role-Based Access Control (RBAC)** permissions for Farm Managers, Warehouse Officers, and Distributors.
+* Established batch tracking validation rules, including chronological date checks (manufacturing date precedes receipt and expiry dates) and receipt token idempotency.
+
+#### 2. System Design & Architectural Modeling
+* Constructed the **Batch Lifecycle State Diagram** (`Received` $\rightarrow$ `Active Storage` $\rightarrow$ `Near Expiry` $\rightarrow$ `Expired / Depleted`).
+* Created the **Sequence Diagram** for user authentication and session token generation.
+* Modeled **DFD processes** detailing physical receipt inflows, supplier transaction logs, and warehouse balance updates.
+
+#### 3. UI Design & Frontend Implementation
+* Built a unified **Login & Role-Switching Screen** with clickable demo credentials for rapid evaluation.
+* Implemented the **Stock Receiving Form Screen** (`#receive-stock-sec`) and **Stock Overview Screen** (`#stock-view-sec`) in `public/js/inventory.js`.
+* Added dynamic batch status badges—**Fresh** (Green), **Near Expiry** (Yellow), and **Expired** (Red)—calculated against Bangladesh Standard Time (BST).
+
+#### 4. Backend Implementation (Coding)
+* **Shared Authentication System:** `authController.js`, `authService.js`, `userRepository.js`, and role-guard middleware (`middleware/auth.js`).
+* **Controllers & Services:** Implemented stock endpoints in `src/controllers/stockController.js` and domain methods (`receiveStock`, `getStockOverview`) in `src/services/stockService.js` using atomic transactions in `src/dal/database.js`.
+* **DAL Repositories:** `batchRepository.js` and `transactionRepository.js`.
+
+#### 5. Testing & Quality Assurance
+* Authored unit tests in `tests/unit/authService.test.js` and `tests/unit/stockService.test.js`.
+* Verified security and operational edge cases, including unauthorized route access, invalid credentials, duplicate submission tokens, and negative quantities.
+
+#### 6. Documentation & Git Process
+* Authored Sprint 1 and Sprint 2 planning documents (`resources/Sprint_1_Planning.md` and `resources/Sprint_2_Planning.md`).
+* Led sprint retrospective meetings, documented meeting minutes, and managed sprint task tracking.
+
+---
+
+### Member 3: Maimuna Akter Tripty (`2221582`)
+* **Assigned Role:** Algorithms & Quality Standards Lead
+* **Assigned Features:** Feature 5 (Usage & Wastage Logging) & Feature 6 (Algorithmic FIFO/FEFO Suggestion Engine)
+* **Assigned Git Branch:** `feature/member3-usage-fifo`
+
+#### 1. Requirements Analysis & SRS/SDS Preparation
+* Defined detailed requirements for `US-05A` (Internal Farm Input Consumption), `US-05B` (Wastage and Spoilage Logging with Reason Tracking), and `US-06` (Intelligent Batch Dispatch Recommendations).
+* Established stock rotation rules:
+  * **FEFO (First-Expired, First-Out):** Prioritizes batches expiring soonest for perishables (fruits, vegetables) to minimize spoilage loss.
+  * **FIFO (First-In, First-Out):** Prioritizes batches by earliest receipt date for non-perishables (seeds, fertilizers).
+* Enforced safety constraints ensuring inventory balances never drop below zero and expired batches are strictly excluded from dispatch recommendations.
+
+#### 2. System Design & Architectural Modeling
+* Designed the **Algorithm Flowchart** for the Dynamic Batch Allocation Engine, including multi-batch split allocations and shortfall calculation logic.
+* Modeled **DFD Level-1 processes** for input consumption, wastage logging, and dynamic dispatch suggestions.
+* Created **Sequence Diagrams** mapping dispatch requests to the suggestion service and inventory balance updates.
+
+#### 3. UI Design & Frontend Implementation
+* Implemented **Record Usage** and **Record Spoilage/Wastage** modal interfaces in `public/js/inventory.js` featuring live remaining-balance previews.
+* Designed the interactive **Batch Recommendation Breakdown Table** on the Dispatch Screen (`public/js/dispatch.js`), displaying suggested batch IDs, warehouse locations, and recommended quantities.
+* Conducted and documented a complete **Nielsen's 10 Usability Heuristics** evaluation across all 10 system screens (`docs/UI_Design_and_Heuristics_Section.md`).
+
+#### 4. Backend Implementation (Coding)
+* **Rotation Engine (`src/services/suggestionService.js`):** Implemented `suggestBatchesForItem()` featuring automatic FEFO/FIFO switching, chronological sorting, and multi-batch quantity accumulation.
+* **Inventory Reduction (`src/services/stockService.js`):** Implemented `recordUsage()` and `recordWastage()` with pre-deduction stock availability checks and atomic database updates.
+* Added comprehensive **JSDoc** annotations across domain services to support automated API documentation generation (`npm run docs`).
+
+#### 5. Testing & Quality Assurance
+* Created unit tests in `tests/unit/suggestionService.test.js` and `tests/unit/stockService.test.js` (Features 5 & 6).
+* Validated complex algorithmic edge cases: exact single-batch fulfillment, multi-batch split allocations, insufficient stock shortfall handling, and complete exclusion of expired batches.
+
+#### 6. Documentation & Git Process
+* Authored the team's **Coding Standards and Guidelines** (`docs/Coding_Standards_and_Guidelines.md`), codifying ESLint 9 rules, naming conventions, and code examples.
+* Enforced repository-wide code style consistency, achieving **zero ESLint errors** across the codebase.
+
+---
+
+### Member 4: Mehnaj Akter (`2222624`)
+* **Assigned Role:** Workflows & Automated Testing / CI/CD Lead
+* **Assigned Features:** Feature 7 (Distributor Orders & Dispatch) & Feature 8 (Low Stock & Expiry Alert System)
+* **Assigned Git Branch:** `feature/member4-orders-alerts`
+
+#### 1. Requirements Analysis & SRS/SDS Preparation
+* Authored detailed requirements and acceptance criteria for `US-07A` through `US-07F` (Distributor Order Placement, Manager Approval/Rejection, Officer Dispatch, and Order Cancellation).
+* Specified requirements for `US-08A` and `US-08B` (Automated Low Stock Threshold Alarms and Critical Expiry Window Warnings).
+* Defined strict order state machine rules (`Pending` $\rightarrow$ `Approved` $\rightarrow$ `Dispatched`), prohibiting invalid transitions such as dispatching unapproved or rejected orders.
+
+#### 2. System Design & Architectural Modeling
+* Designed the complete **Order State Transition Diagram** incorporating role authorizations, state validations, and terminal states.
+* Modeled the **Alert Generation Engine Architecture**, mapping real-time inventory scans that compare remaining batch quantities against minimum item thresholds.
+* Created the **Use Case Diagram** covering Distributor ordering and Warehouse Officer dispatch workflows.
+
+#### 3. UI Design & Frontend Implementation
+* Built the **Distributor Order Portal Screen** (`public/js/distributor.js`) enabling distributors to create item orders, view real-time unit pricing, and track order history.
+* Implemented the **Farm Manager Order Review Screen** and **Warehouse Officer Order Dispatch Screen** (`public/js/dispatch.js`).
+* Developed the dynamic **Notification Badge and Alert Modal System** (`public/js/alerts.js`) with live counters that update automatically upon stock consumption.
+
+#### 4. Backend Implementation (Coding)
+* **HTTP Controllers:** `src/controllers/orderController.js` and `src/controllers/alertController.js`.
+* **Domain Services:** `src/services/orderService.js` (order lifecycle management, role checks, atomic dispatch deductions) and `src/services/alertService.js` (threshold evaluations and expiry proximity calculations).
+* **DAL Repository:** `src/dal/orderRepository.js` for order persistence.
+
+#### 5. Testing & Quality Assurance
+* Implemented unit tests in `tests/unit/orderService.test.js` and `tests/unit/alertService.test.js`.
+* Verified critical edge cases, including unauthorized approval attempts by non-managers, dispatching against empty stock, double-dispatch prevention, and threshold boundary calculations.
+* Monitored full-suite execution, confirming **111 unit tests passing at a 100% success rate**.
+
+#### 6. Documentation & Git Process
+* Authored the **CI/CD Pipeline Report** (`resources/CICD_Report.md`) and **Test-Driven Development (TDD) Report** (`resources/TDD_Report.md`).
+* Configured **GitHub Actions** CI workflows (`.github/workflows/ci.yml`) to automatically run test suites on every pull request across **Node.js v18 and v20**.
