@@ -17,7 +17,7 @@ When someone goes to log in, the system takes their username and password and au
 
 ### Screen 2: Role-Specific Summary Dashboard Screen
 
-![Screenshot 2](github_wiki_ui_assets/page-03-image-1.png)
+https://drive.google.com/file/d/1XykMg0nVMils6x0e-qLax2umeTChZJXl/view?usp=sharing
 
 *Figure 7.2: Role-Specific Summary Dashboard Screen*
 
