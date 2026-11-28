@@ -7,6 +7,7 @@ The Smart Agricultural Product Inventory Management System has a user interface 
 
 ### Screen 1: Authentication and Role-Based Login Screen
 https://drive.google.com/file/d/19JF3DAVFCV7WpdWiv4Pe7KuCUsJApcWj/view?usp=sharing
+
 Figure 7.1: Authentication and Role-Based Login Screen
 
 For demo purposes,we have shown some   particular screen which also has some options for demonstration accounts built right in. So users  have choices for a Farm Manager, a Warehouse Officer, and also a Distributor. Clicking on any of these just automatically fills in the login details and easily can login . So  making it simpler for a quick look around the system without having to type.
