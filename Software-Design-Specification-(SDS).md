@@ -10,7 +10,7 @@ These models show what the system does, how its records change over time and how
 
 ## 2.1 Use Case Diagram
 
-**Use Case Diagram**
+**https://drive.google.com/file/d/1B4c6RShEWzUk_FFZqj-VybcAV9EV0gwa/view?usp=drive_link**
 
 Again the Warehouse Officer handles all the daily stock tasks, including receiving new stock, recording usage and wastage, reviewing incoming orders, and dispatching shipments. Whenever the Warehouse Officer dispatches an order, the system automatically suggests the best batches using First-In, First-Out (FIFO) or First-Expired, First-Out (FEFO) rules to prevent spoilage, though the officer can also choose to select a batch manually if needed. On the other hand the Farm Manager takes care of system setup and oversight by managing items, warehouse and suppliers. Also both the Farm Manager and the Warehouse Officer can check current stock levels, view batch details, and monitor low-stock and expiry alerts. Finally, the Distributor uses the customer-facing side of the system to browse available products, place new orders, track order progress and cancel orders before they are dispatched.
 
@@ -823,6 +823,8 @@ NFR-12.
 
 **State Diagram**
 
+**https://drive.google.com/file/d/1ZAlyOo-VSeYYex3P5eV2uSl-nRMZTJBU/view?usp=drive_link**
+
 In the State Machine Diagrams it shows how four key records in the system Order, Batch, Supplier, and Item change from one status to another over time. First, the Order State Diagram tracks a distributor's order from start to finish. When a distributor submits an order, it will begin in the Placed state while waiting for a Warehouse Officer to review it. If accepted, it moves to the Approved state, where minor pre-dispatch updates can still happen, and once the items are shipped, it moves to Dispatched and ends. On the other hand if the order fails review, it moves straight from Placed to Rejected, or if the distributor cancels it before shipping, it moves from Placed or Approved to Canceled, both of which also end the order's lifecycle.
 
 Again next, the Batch State Diagram tracks all the shelf life and stock quantity of product batches from intake until they run out. So when a new batch is registered, the system will immediately check its expiry date and place it into Available, Expiring Soon, or Expired. Fresh batches start as Available and can move to Expiring Soon as their expiry date nears, directly to Expired if time runs out, or to Empty if all stock is used or dispatched. Batches marked Expiring Soon are prioritized for dispatch so that they get used in time to reach Empty, though they still become Expired if their expiration date passes first. So Once a batch is Expired, it cannot be shipped, and after it is cleared out as wastage, it will move to Empty and conclude its lifecycle.
@@ -835,7 +837,7 @@ So finally, the Supplier and Item State Diagrams manage ongoing availability in 
 
 **DFD(Context Level) Diagram**
 
-**DFD**
+**https://drive.google.com/file/d/1GyA2sYODXYIutfC559ZhgSiict5PN6t4/view?usp=drive_link**
 
 In the Context-Level Data Flow Diagram (DFD Level 0) shows the entire Smart Agricultural Product Inventory Management System as a single central process (Process 0) and maps how information moves between the system and also shows the projects three main users: the Farm Manager, the Distributor, and the Warehouse Officer.
 
