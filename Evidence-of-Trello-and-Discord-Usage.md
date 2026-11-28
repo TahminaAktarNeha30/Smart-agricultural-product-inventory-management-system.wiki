@@ -10,7 +10,7 @@ We tried using Trello to arrange our tasks. But as can be seen from the picture,
 
 **Evidence:**
 
-[Insert Trello screenshot here]
+https://drive.google.com/file/d/1OuAjxRWSftAOoO9jY8Zx7VUijl5TanvH/view?usp=sharing
 
 ## 3.2 Messenger & Google Meet: Project Planning and Execution
 
@@ -18,9 +18,16 @@ To address this limitation with Trello we scheduled meetings using the Messenger
 
 **Evidence:**
 
-[Insert Messenger screenshots here]
+https://drive.google.com/file/d/1s1jx-7HktOXDTsc2U6z2n72n8eGmdqon/view?usp=sharing
 
-[Insert Google Meet screenshots here]
+https://drive.google.com/file/d/1-yQz3VSvh6rVrJNK88MLVDwVe-ldzVZp/view?usp=sharing
+
+https://drive.google.com/file/d/1qk9bT3u0yzFfLUqbaaNPUEjfhCkEIF4Q/view?usp=sharing
+
+https://drive.google.com/file/d/1B38CYlw7d74rmkC_4a6eE20HoiYqqxNY/view?usp=sharing
+
+https://drive.google.com/file/d/1nccW8kULzLSaPUiPS7EWThbUZ_Lu-iM8/view?usp=sharing
+
 
 ## 3.3 Discord: Final Documentation and Submission Coordination
 
@@ -28,4 +35,6 @@ Discord was extensively used during the last few days before the deadline for su
 
 **Evidence:**
 
-[Insert Discord screenshots here]
+https://drive.google.com/file/d/18-fvoJs1psvlfzEpQiuJ3k9eoEuhujp9/view?usp=sharing
+
+https://drive.google.com/file/d/1XtlNs37wEF_8AwfLlFPFk8wLfdN5Q2cI/view?usp=sharing
